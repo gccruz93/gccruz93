@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="190" viewBox="0 0 860 190">
+<style>
+  .t{font:600 18px 'JetBrainsMono Nerd Font','JetBrains Mono','Fira Code',Consolas,'Courier New',monospace;fill:#e6edf3}
+  .cmd{font:700 18px 'JetBrainsMono Nerd Font','JetBrains Mono','Fira Code',Consolas,'Courier New',monospace;fill:#7ee787}
+  .p{font:700 18px Consolas,'Courier New',monospace;fill:#56d364}
+  .s{font:700 13px 'JetBrainsMono Nerd Font','JetBrains Mono',Consolas,'Courier New',monospace}
+  .hd{font:12px 'Segoe UI',Helvetica,Arial,sans-serif;fill:#8b949e}
+
+  /* 10s cycle: type "echo $ROLE" (0-12%), pause, Enter (16%), hold, clear (92-100%) */
+  .scene{animation:scene 10s infinite}
+  .m{animation:type 10s infinite}
+  .c1{animation:move 10s infinite}
+  .out{animation:out 10s infinite}
+  .b{animation:blink 1s step-end infinite}
+  @keyframes scene{0%,92%{opacity:1}97%,100%{opacity:0}}
+  @keyframes type{
+    0%{transform:scaleX(0);animation-timing-function:steps(10,end)}
+    12%,100%{transform:scaleX(1)}
+  }
+  @keyframes move{
+    0%{transform:translateX(0);opacity:1;animation-timing-function:steps(10,end)}
+    12%{transform:translateX(108px);opacity:1}
+    15.9%{transform:translateX(108px);opacity:1}
+    16%,100%{transform:translateX(108px);opacity:0}
+  }
+  @keyframes out{0%,15.9%{opacity:0}16%,100%{opacity:1}}
+  @keyframes blink{50%{opacity:0}}
+</style>
+<defs><clipPath id="clip"><rect class="m" x="0" y="-24" width="108" height="32"/></clipPath></defs>
+
+<!-- window -->
+<rect x="1" y="1" width="858" height="188" rx="10" fill="#0d1117" stroke="#30363d"/>
+<path d="M1 11a10 10 0 0 1 10-10h838a10 10 0 0 1 10 10v23H1z" fill="#161b22"/>
+<line x1="1" y1="34" x2="859" y2="34" stroke="#30363d"/>
+<circle cx="22" cy="18" r="6" fill="#ff5f57"/><circle cx="42" cy="18" r="6" fill="#febc2e"/><circle cx="62" cy="18" r="6" fill="#28c840"/>
+<text class="hd" x="430" y="22" text-anchor="middle">zsh — ~/gccruz93</text>
+
+<!-- two-line prompt connector -->
+<path d="M44 66H36Q30 66 30 72V100Q30 106 36 106H44" fill="none" stroke="#484f58" stroke-width="1.5"/>
+
+<!-- powerline segments -->
+<rect x="44" y="54" width="38" height="24" rx="3" fill="#56d364"/>
+<rect x="82" y="54" width="129" height="24" fill="#2ea043"/>
+<rect x="211" y="54" width="78" height="24" fill="#196c2e"/>
+<polygon points="82,54 94,66 82,78" fill="#56d364"/>
+<polygon points="211,54 223,66 211,78" fill="#2ea043"/>
+<polygon points="289,54 301,66 289,78" fill="#196c2e"/>
+
+<!-- terminal icon -->
+<path d="M55 61l5 5-5 5M62 71h8" fill="none" stroke="#0d1117" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<!-- folder icon + dir -->
+<path d="M102 61.5a1.5 1.5 0 0 1 1.5-1.5h4l1.5 2h7.5a1.5 1.5 0 0 1 1.5 1.5v7a1.5 1.5 0 0 1-1.5 1.5h-13a1.5 1.5 0 0 1-1.5-1.5z" fill="#0d1117"/>
+<text class="s" x="125" y="70.5" fill="#0d1117" textLength="78" lengthAdjust="spacingAndGlyphs">~/gccruz93</text>
+<!-- git branch icon + branch -->
+<g fill="none" stroke="#e6edf3" stroke-width="1.6" stroke-linecap="round">
+  <circle cx="234" cy="60.5" r="1.8"/><circle cx="234" cy="71.5" r="1.8"/><circle cx="241" cy="62.5" r="1.8"/>
+  <path d="M234 62.3v7.4M241 64.3c0 3.5-7 2.5-7 5.2"/>
+</g>
+<text class="s" x="250" y="70.5" fill="#e6edf3" textLength="31" lengthAdjust="spacingAndGlyphs">main</text>
+
+<!-- right prompt -->
+<text class="s" x="836" y="70.5" fill="#6e7681" text-anchor="end">✔  took 0.42s</text>
+
+<!-- prompt symbol -->
+<text class="p" x="48" y="112.5">❯</text>
+
+<g class="scene">
+  <!-- typed command -->
+  <g transform="translate(72 112)">
+    <g clip-path="url(#clip)"><text class="cmd" x="0" y="0" textLength="108" lengthAdjust="spacingAndGlyphs">echo <tspan fill="#d2a8ff">$ROLE</tspan></text></g>
+    <g class="c1"><rect class="b" x="2" y="-16" width="10" height="21" fill="#56d364"/></g>
+  </g>
+
+  <!-- command output + next prompt -->
+  <g class="out">
+    <text class="t" x="48" y="143" textLength="572.4" lengthAdjust="spacingAndGlyphs">Full Stack Software Engineer | ERP, EHR &amp; CRM Systems</text>
+    <text class="p" x="48" y="173.5">❯</text>
+    <rect class="b" x="74" y="157" width="10" height="21" fill="#56d364"/>
+  </g>
+</g>
+</svg>
